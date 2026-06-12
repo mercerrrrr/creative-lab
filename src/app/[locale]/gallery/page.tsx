@@ -62,6 +62,7 @@ export default async function GalleryPage({
             locale={locale}
             slug={algorithm.slug}
             dict={dict}
+            headingLevel="h2"
           />
         ))}
       </div>

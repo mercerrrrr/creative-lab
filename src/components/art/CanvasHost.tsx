@@ -184,6 +184,7 @@ export const CanvasHost = forwardRef<CanvasHostHandle, CanvasHostProps>(
         ref={containerRef}
         role="img"
         aria-label={label}
+        aria-busy={state === "printing"}
         data-art-state={state}
         data-art-slug={slug}
         className={cn("relative overflow-hidden bg-canvas [&_canvas]:block", className)}

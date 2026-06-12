@@ -37,13 +37,14 @@ export function ParamControls({
         const value = live[spec.key] ?? spec.default;
         return (
           <div key={spec.key} className="space-y-2">
-            <div className="flex items-baseline justify-between">
-              <label htmlFor={id} className="text-sm">
-                {labels[spec.labelKey]}
-              </label>
-              <output htmlFor={id} className="font-mono text-xs text-muted-foreground">
+            {/* The slider carries its own aria-label and announces its value;
+                the visible label/value pair is presentation only (label
+                cannot reference Base UI's non-input root element). */}
+            <div className="flex items-baseline justify-between" aria-hidden="true">
+              <span className="text-sm">{labels[spec.labelKey]}</span>
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
                 {value}
-              </output>
+              </span>
             </div>
             <Slider
               id={id}

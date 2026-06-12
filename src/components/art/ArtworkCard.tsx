@@ -21,14 +21,18 @@ export function ArtworkCard({
   locale,
   slug,
   dict,
+  headingLevel = "h3",
 }: {
   locale: Locale;
   slug: AlgorithmSlug;
   dict: Dictionary;
+  /** h2 directly under a page h1 (gallery), h3 under a section h2 (home). */
+  headingLevel?: "h2" | "h3";
 }) {
   const entry = dict.algorithms[slug];
   const number = plateNumber(slug);
   const seed = defaultSeedOf(slug);
+  const Heading = headingLevel;
 
   return (
     <Link
@@ -47,9 +51,9 @@ export function ArtworkCard({
         <p className="lab-label">
           {dict.gallery.plate} {number}
         </p>
-        <h3 className="font-serif text-2xl group-hover:text-accent">
+        <Heading className="font-serif text-2xl text-balance group-hover:text-accent">
           {entry.title}
-        </h3>
+        </Heading>
         <p className="text-sm text-muted-foreground">{entry.tagline}</p>
       </div>
     </Link>
