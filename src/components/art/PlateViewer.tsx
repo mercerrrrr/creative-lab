@@ -91,6 +91,8 @@ export function PlateViewer({
             onChange={(e) => setDraft(e.target.value)}
             onBlur={() => apply(draft)}
             placeholder={labels.seedPlaceholder}
+            autoComplete="off"
+            spellCheck={false}
             className="h-8 w-full min-w-0 flex-1 rounded-md border border-input bg-background px-2.5 font-mono text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <Button type="button" variant="outline" onClick={() => apply(randomSeed())}>

@@ -207,9 +207,19 @@
   html {
     @apply font-sans;
     scrollbar-gutter: stable;
+    color-scheme: light;
+  }
+  html[data-theme="darkroom"],
+  html[data-theme="blueprint"],
+  html[data-theme="ultraviolet"] {
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+  button,
+  a {
+    touch-action: manipulation;
   }
   ::selection {
     background: var(--accent);

@@ -36,7 +36,12 @@ export function MobileNav({
           </Button>
         }
       />
-      <SheetContent side="right" aria-describedby={undefined} closeLabel={closeLabel}>
+      <SheetContent
+        side="right"
+        aria-describedby={undefined}
+        closeLabel={closeLabel}
+        className="overscroll-contain"
+      >
         <SheetHeader>
           <SheetTitle className="font-mono text-sm tracking-[0.18em] uppercase">
             {siteName}

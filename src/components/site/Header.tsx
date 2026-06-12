@@ -24,6 +24,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href={`/${locale}`}
+          translate="no"
           className="flex items-baseline gap-2 font-mono text-sm font-medium tracking-[0.18em] uppercase"
         >
           <span aria-hidden="true" className="text-accent">
