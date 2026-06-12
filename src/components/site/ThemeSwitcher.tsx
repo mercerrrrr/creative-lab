@@ -2,7 +2,7 @@
 
 import { Palette } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -22,11 +22,16 @@ const THEME_LABELS: Record<(typeof THEMES)[number], string> = {
   ultraviolet: "Ultraviolet",
 };
 
+const emptySubscribe = () => () => {};
+
 export function ThemeSwitcher({ label }: { label: string }) {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  // false during SSR/hydration, true after — without a cascading effect
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   const current = mounted && theme ? theme : DEFAULT_THEME;
 
