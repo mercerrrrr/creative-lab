@@ -41,8 +41,8 @@ export default async function PostersPage({
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
       <header className="max-w-2xl space-y-3 pb-10">
         <p className="lab-label">{dict.nav.posters}</p>
-        <h1 className="font-serif text-4xl sm:text-6xl">{dict.posters.title}</h1>
-        <p className="text-lg text-muted-foreground">{dict.posters.lead}</p>
+        <h1 className="font-serif text-4xl text-balance sm:text-6xl">{dict.posters.title}</h1>
+        <p className="text-lg text-pretty text-muted-foreground">{dict.posters.lead}</p>
       </header>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -63,8 +63,8 @@ export default async function PostersPage({
               />
               <div className="flex flex-1 flex-col gap-2 p-4">
                 <p className="lab-label">{dict.posters.sizeNote}</p>
-                <h2 className="font-serif text-2xl">{entry.title}</h2>
-                <p className="flex-1 text-sm text-muted-foreground">
+                <h2 className="font-serif text-2xl text-balance">{entry.title}</h2>
+                <p className="flex-1 text-sm text-pretty text-muted-foreground">
                   {entry.description}
                 </p>
                 <div className="flex gap-2 pt-2">

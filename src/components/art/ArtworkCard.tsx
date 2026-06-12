@@ -54,7 +54,7 @@ export function ArtworkCard({
         <Heading className="font-serif text-2xl text-balance group-hover:text-accent">
           {entry.title}
         </Heading>
-        <p className="text-sm text-muted-foreground">{entry.tagline}</p>
+        <p className="text-sm text-pretty text-muted-foreground">{entry.tagline}</p>
       </div>
     </Link>
   );

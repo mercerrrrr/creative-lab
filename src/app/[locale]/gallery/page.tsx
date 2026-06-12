@@ -52,8 +52,8 @@ export default async function GalleryPage({
       />
       <header className="max-w-2xl space-y-3 pb-10">
         <p className="lab-label">{dict.nav.gallery}</p>
-        <h1 className="font-serif text-4xl sm:text-6xl">{dict.gallery.title}</h1>
-        <p className="text-lg text-muted-foreground">{dict.gallery.lead}</p>
+        <h1 className="font-serif text-4xl text-balance sm:text-6xl">{dict.gallery.title}</h1>
+        <p className="text-lg text-pretty text-muted-foreground">{dict.gallery.lead}</p>
       </header>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {ALGORITHMS.map((algorithm) => (

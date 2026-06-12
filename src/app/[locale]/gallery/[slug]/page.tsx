@@ -114,13 +114,13 @@ export default async function ArtworkPage({
             <p className="lab-label">
               {dict.gallery.plate} {number}
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl">{entry.title}</h1>
-            <p className="text-muted-foreground italic">{entry.tagline}</p>
+            <h1 className="font-serif text-4xl text-balance sm:text-5xl">{entry.title}</h1>
+            <p className="text-pretty text-muted-foreground italic">{entry.tagline}</p>
           </header>
 
           <section className="space-y-2">
             <h2 className="lab-label">{dict.artwork.method}</h2>
-            <p className="leading-relaxed">{entry.description}</p>
+            <p className="leading-relaxed text-pretty">{entry.description}</p>
           </section>
 
           <section className="space-y-3">

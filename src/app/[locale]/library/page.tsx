@@ -78,8 +78,8 @@ export default async function LibraryPage({
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
       <header className="max-w-2xl space-y-3 pb-10">
         <p className="lab-label">{dict.nav.library}</p>
-        <h1 className="font-serif text-4xl sm:text-6xl">{dict.library.title}</h1>
-        <p className="text-lg text-muted-foreground">{dict.library.lead}</p>
+        <h1 className="font-serif text-4xl text-balance sm:text-6xl">{dict.library.title}</h1>
+        <p className="text-lg text-pretty text-muted-foreground">{dict.library.lead}</p>
       </header>
 
       <ul className="divide-y divide-border border-y border-border">
@@ -105,7 +105,7 @@ export default async function LibraryPage({
                     </span>
                   )}
                 </div>
-                <p className="max-w-2xl text-sm text-muted-foreground">
+                <p className="max-w-2xl text-sm text-pretty text-muted-foreground">
                   {entry.description}
                 </p>
               </div>

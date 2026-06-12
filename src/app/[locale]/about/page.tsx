@@ -57,8 +57,8 @@ export default async function AboutPage({
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
       <header className="max-w-2xl space-y-3 pb-12">
         <p className="lab-label">{dict.nav.about}</p>
-        <h1 className="font-serif text-4xl sm:text-6xl">{dict.about.title}</h1>
-        <p className="text-lg text-muted-foreground">{dict.about.lead}</p>
+        <h1 className="font-serif text-4xl text-balance sm:text-6xl">{dict.about.title}</h1>
+        <p className="text-lg text-pretty text-muted-foreground">{dict.about.lead}</p>
       </header>
 
       <div className="grid gap-x-12 gap-y-10 pb-16 md:grid-cols-2">
@@ -67,7 +67,7 @@ export default async function AboutPage({
             <p className="lab-label">
               {String(index + 1).padStart(2, "0")} — {section.title}
             </p>
-            <p className="leading-relaxed">{section.text}</p>
+            <p className="leading-relaxed text-pretty">{section.text}</p>
           </section>
         ))}
       </div>
@@ -115,11 +115,11 @@ export default async function AboutPage({
               Anthropic
             </p>
             <h2
-              className={`${poppins.className} text-3xl font-semibold sm:text-4xl`}
+              className={`${poppins.className} text-3xl font-semibold text-balance sm:text-4xl`}
             >
               {dict.about.claudeTitle}
             </h2>
-            <p className={`${lora.className} text-lg leading-relaxed`}>
+            <p className={`${lora.className} text-lg leading-relaxed text-pretty`}>
               {dict.about.claudeText}
             </p>
             <a

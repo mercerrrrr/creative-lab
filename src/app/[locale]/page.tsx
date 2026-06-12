@@ -57,12 +57,12 @@ export default async function HomePage({
       <section className="grid items-center gap-10 py-14 lg:grid-cols-[7fr_5fr] lg:py-20">
         <div className="space-y-6">
           <p className="lab-label">{dict.home.overline}</p>
-          <h1 className="font-serif text-5xl leading-[1.05] sm:text-7xl">
+          <h1 className="font-serif text-5xl leading-[1.05] text-balance sm:text-7xl">
             {dict.home.titleA}
             <br />
             <span className="text-accent">{dict.home.titleB}</span>
           </h1>
-          <p className="max-w-xl text-lg text-muted-foreground">
+          <p className="max-w-xl text-lg text-pretty text-muted-foreground">
             {dict.home.lead}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
@@ -118,10 +118,10 @@ export default async function HomePage({
       {/* Featured plates */}
       <section className="space-y-8 py-16">
         <header className="max-w-2xl space-y-2">
-          <h2 className="font-serif text-3xl sm:text-5xl">
+          <h2 className="font-serif text-3xl text-balance sm:text-5xl">
             {dict.home.featuredTitle}
           </h2>
-          <p className="text-muted-foreground">{dict.home.featuredLead}</p>
+          <p className="text-pretty text-muted-foreground">{dict.home.featuredLead}</p>
         </header>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURED.map((slug) => (
@@ -133,10 +133,10 @@ export default async function HomePage({
       {/* One archive, five inks */}
       <section className="space-y-6 border-t border-border py-16">
         <header className="max-w-2xl space-y-2">
-          <h2 className="font-serif text-3xl sm:text-5xl">
+          <h2 className="font-serif text-3xl text-balance sm:text-5xl">
             {dict.home.sectionThemes}
           </h2>
-          <p className="text-muted-foreground">{dict.home.sectionThemesLead}</p>
+          <p className="text-pretty text-muted-foreground">{dict.home.sectionThemesLead}</p>
         </header>
         <ul className="grid gap-3 sm:grid-cols-5">
           {THEMES.map((theme) => (
