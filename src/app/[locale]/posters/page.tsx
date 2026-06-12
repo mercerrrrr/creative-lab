@@ -1,41 +1,25 @@
 import { Download } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { requireLocale } from "@/i18n/get-dictionary";
 import { publicFileSize } from "@/lib/files";
 import { formatBytes } from "@/lib/format";
-import { pageMetadata } from "@/lib/metadata";
+import { localizedPageMetadata } from "@/lib/metadata";
 
 const POSTERS = ["field-notes", "standing-waves", "built-with-claude"] as const;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return pageMetadata({
-    locale,
-    path: "/posters",
-    title: dict.meta.posters.title,
-    description: dict.meta.posters.description,
-    ogImage: "posters.png",
-  });
-}
+export const generateMetadata = localizedPageMetadata(
+  "/posters",
+  "posters",
+  "posters.png",
+);
 
 export default async function PostersPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const dict = getDictionary(locale);
+  const { dict } = await requireLocale(params);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
@@ -48,8 +32,10 @@ export default async function PostersPage({
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {POSTERS.map((key, index) => {
           const entry = dict.posters.items[key];
-          const pngSize = publicFileSize(`posters/${key}.png`);
-          const pdfSize = publicFileSize(`posters/${key}.pdf`);
+          const downloads = [
+            { ext: "png", label: dict.posters.downloadPng },
+            { ext: "pdf", label: dict.posters.downloadPdf },
+          ].map((d) => ({ ...d, size: publicFileSize(`posters/${key}.${d.ext}`) }));
           return (
             <article key={key} className="flex flex-col border border-border bg-card">
               <Image
@@ -68,32 +54,22 @@ export default async function PostersPage({
                   {entry.description}
                 </p>
                 <div className="flex gap-2 pt-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    render={<a href={`/posters/${key}.png`} download />}
-                  >
-                    <Download aria-hidden="true" />
-                    {dict.posters.downloadPng}
-                    {pngSize !== null && (
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {formatBytes(pngSize)}
-                      </span>
-                    )}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    render={<a href={`/posters/${key}.pdf`} download />}
-                  >
-                    <Download aria-hidden="true" />
-                    {dict.posters.downloadPdf}
-                    {pdfSize !== null && (
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {formatBytes(pdfSize)}
-                      </span>
-                    )}
-                  </Button>
+                  {downloads.map((d) => (
+                    <Button
+                      key={d.ext}
+                      variant="outline"
+                      size="sm"
+                      render={<a href={`/posters/${key}.${d.ext}`} download />}
+                    >
+                      <Download aria-hidden="true" />
+                      {d.label}
+                      {d.size !== null && (
+                        <span className="font-mono text-xs text-muted-foreground">
+                          {formatBytes(d.size)}
+                        </span>
+                      )}
+                    </Button>
+                  ))}
                 </div>
               </div>
             </article>

@@ -1,8 +1,36 @@
 import type { Metadata } from "next";
-import { locales, type Locale } from "@/i18n/config";
+import { isLocale, locales, type Locale } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+/**
+ * generateMetadata factory for the common case: a static page whose
+ * title/description live under dict.meta[metaKey].
+ */
+export function localizedPageMetadata(
+  path: string,
+  metaKey: keyof Dictionary["meta"],
+  ogImage: string,
+) {
+  return async function generateMetadata({
+    params,
+  }: {
+    params: Promise<{ locale: string }>;
+  }): Promise<Metadata> {
+    const { locale } = await params;
+    if (!isLocale(locale)) return {};
+    const dict = getDictionary(locale);
+    return pageMetadata({
+      locale,
+      path,
+      title: dict.meta[metaKey].title,
+      description: dict.meta[metaKey].description,
+      ogImage,
+    });
+  };
+}
 
 /**
  * Canonical + hreflang + OG/Twitter for one localized page.

@@ -68,9 +68,12 @@ export const orbits: ArtAlgorithm = {
       p.noFill();
 
       const maxR = Math.min(env.width, env.height) * 0.42 * params.scale;
+      // URL-supplied counts are clamped but not snapped to the step — round
+      // once and compare indices against the rounded value.
+      const rotorCount = Math.round(params.count);
       let remaining = maxR;
-      rotors = Array.from({ length: Math.round(params.count) }, (_, i) => {
-        const radius = i === params.count - 1
+      rotors = Array.from({ length: rotorCount }, (_, i) => {
+        const radius = i === rotorCount - 1
           ? remaining
           : remaining * prng.range(0.4, 0.65);
         remaining -= radius;

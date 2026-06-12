@@ -17,6 +17,10 @@ export function generateStaticParams() {
   );
 }
 
+// Unknown slugs must reach the notFound() guard below so the styled
+// [locale]/not-found.tsx renders instead of Next's bare default 404.
+export const dynamicParams = true;
+
 export async function generateMetadata({
   params,
 }: {

@@ -6,32 +6,18 @@ import {
   ScrollText,
   type LucideIcon,
 } from "lucide-react";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { requireLocale } from "@/i18n/get-dictionary";
 import { publicFileSize } from "@/lib/files";
 import { formatBytes } from "@/lib/format";
-import { pageMetadata } from "@/lib/metadata";
+import { localizedPageMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return pageMetadata({
-    locale,
-    path: "/library",
-    title: dict.meta.library.title,
-    description: dict.meta.library.description,
-    ogImage: "library.png",
-  });
-}
+export const generateMetadata = localizedPageMetadata(
+  "/library",
+  "library",
+  "library.png",
+);
 
 const DOCUMENTS: {
   key: "catalog" | "manifesto" | "deck" | "palettes";
@@ -70,9 +56,7 @@ export default async function LibraryPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const dict = getDictionary(locale);
+  const { dict } = await requireLocale(params);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">

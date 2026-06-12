@@ -76,4 +76,16 @@ describe("theme manifest consistency", () => {
       expect(variantLine).not.toContain(`[data-theme="${theme}"]`);
     }
   });
+
+  test("color-scheme: dark rule covers exactly the DARK_THEMES list", () => {
+    const rule = css.match(/(?:html\[data-theme="[^"]+"\],?\s*)+\{\s*color-scheme:\s*dark;/)?.[0] ?? "";
+    for (const theme of DARK_THEMES) {
+      expect(rule, `color-scheme rule must include ${theme}`).toContain(
+        `html[data-theme="${theme}"]`,
+      );
+    }
+    for (const theme of THEMES.filter((t) => !DARK_THEMES.includes(t))) {
+      expect(rule).not.toContain(`html[data-theme="${theme}"]`);
+    }
+  });
 });

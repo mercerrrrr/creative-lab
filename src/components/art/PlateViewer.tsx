@@ -60,9 +60,18 @@ export function PlateViewer({
   };
 
   const share = async () => {
-    await navigator.clipboard.writeText(window.location.href);
-    toast(labels.shareCopied);
+    const href = window.location.href;
+    try {
+      await navigator.clipboard.writeText(href);
+      toast(labels.shareCopied);
+    } catch {
+      // insecure context or denied permission — surface the URL itself
+      toast(href);
+    }
   };
+
+  // Carry the exact current state into the playground, not the default seed.
+  const tuneHref = `${playgroundHref}&seed=${encodeURIComponent(seed)}`;
 
   return (
     <div className="space-y-4">
@@ -112,7 +121,7 @@ export function PlateViewer({
           <LinkIcon aria-hidden="true" />
           {labels.share}
         </Button>
-        <Button variant="ghost" render={<Link href={playgroundHref} />}>
+        <Button variant="ghost" render={<Link href={tuneHref} />}>
           <SlidersHorizontal aria-hidden="true" />
           {labels.openInPlayground}
         </Button>

@@ -23,8 +23,13 @@ export function CopySettings({
   const settings = JSON.stringify({ algorithm: slug, seed, params }, null, 2);
 
   const copy = async () => {
-    await navigator.clipboard.writeText(settings);
-    toast(copiedLabel);
+    try {
+      await navigator.clipboard.writeText(settings);
+      toast(copiedLabel);
+    } catch {
+      // insecure context or denied permission — the JSON is selectable in
+      // the <pre> right above, so fail without crashing the click handler
+    }
   };
 
   return (

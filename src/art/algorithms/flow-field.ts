@@ -78,8 +78,13 @@ export const flowField: ArtAlgorithm = {
       p.strokeCap(p.ROUND);
       p.noFill();
 
-      const total = Math.round(
-        (900 + params.density * 2600) * areaFactor(env.width, env.height),
+      // At least one stroke, or draw() would never reach the completion
+      // block and the plate would report "printing" forever on tiny canvases.
+      const total = Math.max(
+        1,
+        Math.round(
+          (900 + params.density * 2600) * areaFactor(env.width, env.height),
+        ),
       );
       strokes = Array.from({ length: total }, () => ({
         x: prng.range(margin, env.width - margin),

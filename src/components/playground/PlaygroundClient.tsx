@@ -50,6 +50,11 @@ export function PlaygroundClient({ dict }: { dict: Dictionary }) {
   const [params, setParams] = useState<ParamValues>(() =>
     defaultsOf(getAlgorithm(FALLBACK)!),
   );
+  // The writer effect must not touch the URL until the recipe from the
+  // address bar has been adopted AND has landed in state — otherwise the
+  // mount-time write clobbers a shared link with defaults (and StrictMode's
+  // second read would then adopt the clobbered URL).
+  const [adopted, setAdopted] = useState(false);
   const canvasRef = useRef<CanvasHostHandle>(null);
 
   const algorithm = getAlgorithm(slug)!;
@@ -65,22 +70,29 @@ export function PlaygroundClient({ dict }: { dict: Dictionary }) {
     setSlug(urlState.slug);
     if (urlState.seed) setSeed(urlState.seed);
     setParams(clampParams(target, { ...defaultsOf(target), ...urlState.params }));
+    setAdopted(true);
   }, []);
 
   // The address bar always holds the full recipe (only non-defaults).
+  // Trailing debounce keeps Safari's history rate limit out of reach when a
+  // held arrow key commits a slider value per key repeat.
   useEffect(() => {
-    const url = new URL(window.location.href);
-    url.search = "";
-    url.searchParams.set("a", slug);
-    url.searchParams.set("seed", seed);
-    for (const spec of algorithm.params) {
-      const value = params[spec.key];
-      if (value !== undefined && value !== spec.default) {
-        url.searchParams.set(`p_${spec.key}`, String(value));
+    if (!adopted) return;
+    const handle = window.setTimeout(() => {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.searchParams.set("a", slug);
+      url.searchParams.set("seed", seed);
+      for (const spec of algorithm.params) {
+        const value = params[spec.key];
+        if (value !== undefined && value !== spec.default) {
+          url.searchParams.set(`p_${spec.key}`, String(value));
+        }
       }
-    }
-    window.history.replaceState(null, "", url);
-  }, [slug, seed, params, algorithm]);
+      window.history.replaceState(null, "", url);
+    }, 300);
+    return () => window.clearTimeout(handle);
+  }, [adopted, slug, seed, params, algorithm]);
 
   const switchAlgorithm = (next: string) => {
     const target = getAlgorithm(next);

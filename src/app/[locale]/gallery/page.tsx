@@ -1,37 +1,21 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { ALGORITHMS } from "@/art/registry";
 import { ArtworkCard } from "@/components/art/ArtworkCard";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
-import { pageMetadata, SITE_URL } from "@/lib/metadata";
+import { requireLocale } from "@/i18n/get-dictionary";
+import { localizedPageMetadata, SITE_URL } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return pageMetadata({
-    locale,
-    path: "/gallery",
-    title: dict.meta.gallery.title,
-    description: dict.meta.gallery.description,
-    ogImage: "gallery.png",
-  });
-}
+export const generateMetadata = localizedPageMetadata(
+  "/gallery",
+  "gallery",
+  "gallery.png",
+);
 
 export default async function GalleryPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const dict = getDictionary(locale);
+  const { locale, dict } = await requireLocale(params);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">

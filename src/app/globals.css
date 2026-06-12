@@ -46,7 +46,7 @@
 /* ---------------------------------------------------------------------------
  * Creative Lab themes. Each theme is a complete token set; the art algorithms
  * read --canvas-bg and --art-1..5 at runtime, so artwork re-inks itself when
- * the theme changes. Hex values are mirrored in scripts/docs/shared/palette.py.
+ * the theme changes. Hex values are mirrored in scripts/shared/palette.py.
  * ------------------------------------------------------------------------- */
 
 /* gallery — warm paper, archival ink, vermilion accent (default, light) */
@@ -231,9 +231,5 @@
   /* Lab specimen label: mono small caps used for plate numbers and overlines */
   .lab-label {
     @apply font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground;
-  }
-  /* Hairline rule used across the catalog layout */
-  .lab-rule {
-    @apply border-t border-border;
   }
 }

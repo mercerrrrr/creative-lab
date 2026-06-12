@@ -1,27 +1,14 @@
-import type { Metadata } from "next";
 import { Lora, Poppins } from "next/font/google";
-import { notFound } from "next/navigation";
-import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
-import { pageMetadata } from "@/lib/metadata";
+import { InkSwatchStrip } from "@/components/site/InkSwatchStrip";
+import { requireLocale } from "@/i18n/get-dictionary";
+import { localizedPageMetadata } from "@/lib/metadata";
 import { THEMES } from "@/themes/manifest";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return pageMetadata({
-    locale,
-    path: "/about",
-    title: dict.meta.about.title,
-    description: dict.meta.about.description,
-    ogImage: "about.png",
-  });
-}
+export const generateMetadata = localizedPageMetadata(
+  "/about",
+  "about",
+  "about.png",
+);
 
 const poppins = Poppins({ weight: ["500", "600"], subsets: ["latin"] });
 const lora = Lora({ subsets: ["latin", "cyrillic"] });
@@ -42,9 +29,7 @@ export default async function AboutPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const dict = getDictionary(locale);
+  const { dict } = await requireLocale(params);
 
   const sections = [
     { title: dict.about.typographyTitle, text: dict.about.typographyText },
@@ -82,20 +67,10 @@ export default async function AboutPage({
               className="flex items-center justify-between gap-4 py-3"
             >
               <span className="w-28 font-mono text-sm capitalize">{theme}</span>
-              <span
-                data-theme={theme}
-                className="flex h-8 flex-1 overflow-hidden rounded-sm border border-border"
-                aria-hidden="true"
-              >
-                <span className="h-full flex-2" style={{ background: "var(--canvas-bg)" }} />
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <span
-                    key={i}
-                    className="h-full flex-1"
-                    style={{ background: `var(--art-${i})` }}
-                  />
-                ))}
-              </span>
+              <InkSwatchStrip
+                theme={theme}
+                className="h-8 flex-1 overflow-hidden rounded-sm border border-border"
+              />
             </li>
           ))}
         </ul>

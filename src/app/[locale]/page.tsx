@@ -1,45 +1,27 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { plateNumber } from "@/art/registry";
 import { ArtworkCard } from "@/components/art/ArtworkCard";
 import { CanvasHost } from "@/components/art/CanvasHost";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { InkSwatchStrip } from "@/components/site/InkSwatchStrip";
 import { Button } from "@/components/ui/button";
-import { isLocale, locales } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { locales } from "@/i18n/config";
+import { requireLocale } from "@/i18n/get-dictionary";
 import { fill } from "@/lib/format";
-import { pageMetadata, SITE_URL } from "@/lib/metadata";
+import { localizedPageMetadata, SITE_URL } from "@/lib/metadata";
 import { THEMES } from "@/themes/manifest";
 
 const HERO_SEED = "creative-lab";
 const FEATURED = ["flow-field", "interference", "orbits"] as const;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return pageMetadata({
-    locale,
-    path: "",
-    title: dict.meta.home.title,
-    description: dict.meta.home.description,
-    ogImage: "home.png",
-  });
-}
+export const generateMetadata = localizedPageMetadata("", "home", "home.png");
 
 export default async function HomePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const dict = getDictionary(locale);
+  const { locale, dict } = await requireLocale(params);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -145,16 +127,7 @@ export default async function HomePage({
               data-theme={theme}
               className="space-y-0 overflow-hidden rounded-md border border-border"
             >
-              <span aria-hidden="true" className="flex h-16">
-                <span className="h-full flex-2" style={{ background: "var(--canvas-bg)" }} />
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <span
-                    key={i}
-                    className="h-full flex-1"
-                    style={{ background: `var(--art-${i})` }}
-                  />
-                ))}
-              </span>
+              <InkSwatchStrip theme={theme} className="h-16" />
               <span
                 className="block px-3 py-2 font-mono text-xs capitalize"
                 style={{ background: "var(--background)", color: "var(--foreground)" }}

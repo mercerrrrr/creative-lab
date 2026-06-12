@@ -3,7 +3,6 @@ import type { Dictionary } from "./en";
 export const ru = {
   site: {
     name: "Creative Lab",
-    tagline: "Лаборатория алгоритмического искусства и дизайна",
   },
   nav: {
     home: "Главная",
@@ -21,7 +20,6 @@ export const ru = {
     seed: "Зерно",
     regenerate: "Перегенерировать",
     exportPng: "Экспорт PNG",
-    loadingCanvas: "Готовим холст",
     canvasAlt: "Генеративная работа «{title}», зерно {seed}",
     menu: "Меню",
     closeMenu: "Закрыть меню",
@@ -77,7 +75,6 @@ export const ru = {
   gallery: {
     title: "Галерея листов",
     lead: "Пять алгоритмов — пять способов рисовать. Откройте лист, чтобы изучить его, сменить зерно или напечатать.",
-    openPlate: "Открыть лист",
     plate: "Лист",
   },
   artwork: {
@@ -171,7 +168,6 @@ export const ru = {
   library: {
     title: "Библиотека",
     lead: "Бумаги лаборатории — их делает тот же конвейер, что и искусство: по документу на каждый формат.",
-    format: "Формат",
     items: {
       catalog: {
         title: "Каталог листов",

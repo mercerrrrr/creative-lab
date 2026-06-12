@@ -30,7 +30,13 @@ export function SeedField({
 
   const apply = (value: string) => {
     const next = value.trim();
-    if (next && next !== seed) onChange(next);
+    if (!next) {
+      // an emptied field snaps back to the active seed instead of silently
+      // disagreeing with the canvas/URL state
+      setDraft(seed);
+      return;
+    }
+    if (next !== seed) onChange(next);
   };
 
   return (

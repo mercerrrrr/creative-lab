@@ -44,6 +44,10 @@ export const CanvasHost = forwardRef<CanvasHostHandle, CanvasHostProps>(
     const containerRef = useRef<HTMLDivElement>(null);
     const instanceRef = useRef<p5 | null>(null);
     const stateRef = useRef<PrintState>("idle");
+    // inView mirror for code that runs outside React's render cycle (the
+    // async p5 creation callback) — state alone would be stale there.
+    const inViewRef = useRef(true);
+    const sizeRef = useRef<{ w: number; h: number } | null>(null);
     const [state, setState] = useState<PrintState>("idle");
     const [size, setSize] = useState<{ w: number; h: number } | null>(null);
     const [started, setStarted] = useState(false);
@@ -62,22 +66,38 @@ export const CanvasHost = forwardRef<CanvasHostHandle, CanvasHostProps>(
     }, []);
 
     // Measure the container; re-print when its box meaningfully changes.
+    // The first measurement commits immediately (so the plate starts without
+    // delay); later ones are debounced so a continuous window drag doesn't
+    // tear down and rebuild the p5 instance on every frame.
     useEffect(() => {
       const el = containerRef.current;
       if (!el) return;
+      let debounce: number | undefined;
       const observer = new ResizeObserver((entries) => {
         const box = entries[0].contentRect;
         const w = Math.round(box.width);
         const h = Math.round(box.height);
         if (w < 10 || h < 10) return;
-        setSize((prev) =>
-          prev && Math.abs(prev.w - w) < 4 && Math.abs(prev.h - h) < 4
-            ? prev
-            : { w, h },
-        );
+        const commit = () => {
+          sizeRef.current = { w, h };
+          setSize((prev) =>
+            prev && Math.abs(prev.w - w) < 4 && Math.abs(prev.h - h) < 4
+              ? prev
+              : { w, h },
+          );
+        };
+        window.clearTimeout(debounce);
+        if (!sizeRef.current) {
+          commit();
+        } else {
+          debounce = window.setTimeout(commit, 200);
+        }
       });
       observer.observe(el);
-      return () => observer.disconnect();
+      return () => {
+        window.clearTimeout(debounce);
+        observer.disconnect();
+      };
     }, []);
 
     // Start printing only once the plate scrolls near the viewport.
@@ -87,6 +107,7 @@ export const CanvasHost = forwardRef<CanvasHostHandle, CanvasHostProps>(
       const observer = new IntersectionObserver(
         (entries) => {
           const visible = entries[0].isIntersecting;
+          inViewRef.current = visible;
           setInView(visible);
           if (visible) setStarted(true);
         },
@@ -152,6 +173,10 @@ export const CanvasHost = forwardRef<CanvasHostHandle, CanvasHostProps>(
             });
           }, el);
           instanceRef.current = instance;
+          // The viewport may have scrolled past (or the tab hidden) while
+          // the dynamic import was in flight — apply the pause decision the
+          // sync effect could not, because the instance didn't exist yet.
+          if (!inViewRef.current || document.hidden) instance.noLoop();
         });
       });
 
