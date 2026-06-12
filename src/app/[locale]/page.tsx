@@ -1,16 +1,36 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { plateNumber } from "@/art/registry";
 import { ArtworkCard } from "@/components/art/ArtworkCard";
 import { CanvasHost } from "@/components/art/CanvasHost";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
-import { isLocale } from "@/i18n/config";
+import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { fill } from "@/lib/format";
+import { pageMetadata, SITE_URL } from "@/lib/metadata";
 import { THEMES } from "@/themes/manifest";
 
 const HERO_SEED = "creative-lab";
 const FEATURED = ["flow-field", "interference", "orbits"] as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "",
+    title: dict.meta.home.title,
+    description: dict.meta.home.description,
+    ogImage: "home.png",
+  });
+}
 
 export default async function HomePage({
   params,
@@ -23,6 +43,16 @@ export default async function HomePage({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: dict.site.name,
+          description: dict.meta.home.description,
+          url: `${SITE_URL}/${locale}`,
+          inLanguage: [...locales],
+        }}
+      />
       {/* Hero: text column + a plate printing itself live */}
       <section className="grid items-center gap-10 py-14 lg:grid-cols-[7fr_5fr] lg:py-20">
         <div className="space-y-6">

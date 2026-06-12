@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -6,8 +7,26 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { publicFileSize } from "@/lib/files";
 import { formatBytes } from "@/lib/format";
+import { pageMetadata } from "@/lib/metadata";
 
 const POSTERS = ["field-notes", "standing-waves", "built-with-claude"] as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "/posters",
+    title: dict.meta.posters.title,
+    description: dict.meta.posters.description,
+    ogImage: "posters.png",
+  });
+}
 
 export default async function PostersPage({
   params,

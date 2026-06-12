@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Golos_Text, JetBrains_Mono, Prata } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -29,6 +29,10 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const dynamicParams = false;
+
+export const viewport: Viewport = {
+  themeColor: "#f7f4ee",
+};
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

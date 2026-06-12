@@ -1,17 +1,40 @@
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ALGORITHMS, getAlgorithm, plateNumber } from "@/art/registry";
 import type { AlgorithmSlug } from "@/art/types";
 import { defaultSeedOf } from "@/components/art/ArtworkCard";
 import { PlateViewer } from "@/components/art/PlateViewer";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { pageMetadata, SITE_URL } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
     ALGORITHMS.map((algorithm) => ({ locale, slug: algorithm.slug })),
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
+  const algorithm = getAlgorithm(slug);
+  if (!algorithm) return {};
+  const dict = getDictionary(locale);
+  const entry = dict.algorithms[algorithm.slug as AlgorithmSlug];
+  return pageMetadata({
+    locale,
+    path: `/gallery/${algorithm.slug}`,
+    title: `${entry.title} — ${dict.gallery.plate} ${plateNumber(algorithm.slug)}`,
+    description: entry.description,
+    ogImage: "gallery.png",
+  });
 }
 
 export default async function ArtworkPage({
@@ -27,8 +50,38 @@ export default async function ArtworkPage({
   const entry = dict.algorithms[algorithm.slug as AlgorithmSlug];
   const number = plateNumber(algorithm.slug);
 
+  const pageUrl = `${SITE_URL}/${locale}/gallery/${algorithm.slug}`;
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "VisualArtwork",
+          name: entry.title,
+          description: entry.description,
+          url: pageUrl,
+          inLanguage: locale,
+          artform: "Generative art",
+          artMedium: "Algorithmic drawing (p5.js)",
+          creator: { "@type": "Organization", name: dict.site.name },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: dict.nav.gallery,
+              item: `${SITE_URL}/${locale}/gallery`,
+            },
+            { "@type": "ListItem", position: 2, name: entry.title, item: pageUrl },
+          ],
+        }}
+      />
       <Link
         href={`/${locale}/gallery`}
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"

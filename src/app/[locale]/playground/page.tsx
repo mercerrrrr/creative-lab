@@ -1,7 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PlaygroundClient } from "@/components/playground/PlaygroundClient";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { pageMetadata } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "/playground",
+    title: dict.meta.playground.title,
+    description: dict.meta.playground.description,
+    ogImage: "playground.png",
+  });
+}
 
 export default async function PlaygroundPage({
   params,

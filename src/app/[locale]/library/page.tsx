@@ -6,6 +6,7 @@ import {
   ScrollText,
   type LucideIcon,
 } from "lucide-react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,24 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { publicFileSize } from "@/lib/files";
 import { formatBytes } from "@/lib/format";
+import { pageMetadata } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "/library",
+    title: dict.meta.library.title,
+    description: dict.meta.library.description,
+    ogImage: "library.png",
+  });
+}
 
 const DOCUMENTS: {
   key: "catalog" | "manifesto" | "deck" | "palettes";

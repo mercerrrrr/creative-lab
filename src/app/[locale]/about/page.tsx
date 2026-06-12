@@ -1,8 +1,27 @@
+import type { Metadata } from "next";
 import { Lora, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { pageMetadata } from "@/lib/metadata";
 import { THEMES } from "@/themes/manifest";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "/about",
+    title: dict.meta.about.title,
+    description: dict.meta.about.description,
+    ogImage: "about.png",
+  });
+}
 
 const poppins = Poppins({ weight: ["500", "600"], subsets: ["latin"] });
 const lora = Lora({ subsets: ["latin", "cyrillic"] });
