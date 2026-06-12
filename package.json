@@ -6,7 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets:posters": "py -3 scripts/posters/generate_posters.py",
+    "assets:docs": "py -3 scripts/docs/build_all.py",
+    "assets": "npm run assets:posters && npm run assets:docs",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -15,7 +22,7 @@
     "lucide-react": "^1.18.0",
     "next": "16.2.9",
     "next-themes": "^0.4.6",
-    "p5": "^2.3.0",
+    "p5": "^1.11.10",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "shadcn": "^4.11.0",
