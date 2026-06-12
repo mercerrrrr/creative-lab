@@ -2,31 +2,20 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-theme="darkroom"] *, [data-theme="blueprint"] *, [data-theme="ultraviolet"] *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-body), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, ui-serif, serif;
+  --font-mono: var(--font-mono-lab), Consolas, ui-monospace, monospace;
+  --font-heading: var(--font-display), Georgia, ui-serif, serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -39,6 +28,12 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-canvas: var(--canvas-bg);
+  --color-art-1: var(--art-1);
+  --color-art-2: var(--art-2);
+  --color-art-3: var(--art-3);
+  --color-art-4: var(--art-4);
+  --color-art-5: var(--art-5);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,83 +43,187 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+/* ---------------------------------------------------------------------------
+ * Creative Lab themes. Each theme is a complete token set; the art algorithms
+ * read --canvas-bg and --art-1..5 at runtime, so artwork re-inks itself when
+ * the theme changes. Hex values are mirrored in scripts/docs/shared/palette.py.
+ * ------------------------------------------------------------------------- */
+
+/* gallery — warm paper, archival ink, vermilion accent (default, light) */
+:root,
+[data-theme="gallery"] {
+  --background: #f7f4ee;
+  --foreground: #1c1a16;
+  --card: #fcfaf6;
+  --card-foreground: #1c1a16;
+  --popover: #fcfaf6;
+  --popover-foreground: #1c1a16;
+  --primary: #1c1a16;
+  --primary-foreground: #f7f4ee;
+  --secondary: #ece7dc;
+  --secondary-foreground: #1c1a16;
+  --muted: #ece7dc;
+  --muted-foreground: #686052;
+  --accent: #c9401a;
+  --accent-foreground: #fff6ef;
+  --destructive: #b3261e;
+  --destructive-foreground: #fff6ef;
+  --border: #ddd6c8;
+  --input: #ddd6c8;
+  --ring: #c9401a;
+  --radius: 0.25rem;
+  --canvas-bg: #f2eee4;
+  --art-1: #1c1a16;
+  --art-2: #c9401a;
+  --art-3: #d9a441;
+  --art-4: #3e5c76;
+  --art-5: #8a8775;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* darkroom — warm black, safelight red, amber (dark) */
+[data-theme="darkroom"] {
+  --background: #141210;
+  --foreground: #eae4da;
+  --card: #1d1a17;
+  --card-foreground: #eae4da;
+  --popover: #1d1a17;
+  --popover-foreground: #eae4da;
+  --primary: #eae4da;
+  --primary-foreground: #141210;
+  --secondary: #262220;
+  --secondary-foreground: #eae4da;
+  --muted: #262220;
+  --muted-foreground: #a39a8e;
+  --accent: #ff4f38;
+  --accent-foreground: #1a0c09;
+  --destructive: #ff5c4d;
+  --destructive-foreground: #1a0c09;
+  --border: #2e2a26;
+  --input: #2e2a26;
+  --ring: #ff4f38;
+  --radius: 0.25rem;
+  --canvas-bg: #0e0d0b;
+  --art-1: #eae4da;
+  --art-2: #ff4f38;
+  --art-3: #ffb03a;
+  --art-4: #c26a4a;
+  --art-5: #8c8478;
+}
+
+/* blueprint — prussian blue paper, cyan ink, pencil ochre (dark) */
+[data-theme="blueprint"] {
+  --background: #0f2742;
+  --foreground: #dcebf7;
+  --card: #143049;
+  --card-foreground: #dcebf7;
+  --popover: #143049;
+  --popover-foreground: #dcebf7;
+  --primary: #dcebf7;
+  --primary-foreground: #0f2742;
+  --secondary: #1b3a57;
+  --secondary-foreground: #dcebf7;
+  --muted: #1b3a57;
+  --muted-foreground: #93b7d0;
+  --accent: #57c7e8;
+  --accent-foreground: #062030;
+  --destructive: #ff7a66;
+  --destructive-foreground: #2b0d07;
+  --border: #24496b;
+  --input: #24496b;
+  --ring: #57c7e8;
+  --radius: 0.25rem;
+  --canvas-bg: #0b1f35;
+  --art-1: #dcebf7;
+  --art-2: #57c7e8;
+  --art-3: #e8c268;
+  --art-4: #6fa8c9;
+  --art-5: #ffffff;
+}
+
+/* riso — cream stock, fluorescent pink + classic riso inks (light) */
+[data-theme="riso"] {
+  --background: #f8f3e6;
+  --foreground: #23211c;
+  --card: #fffbef;
+  --card-foreground: #23211c;
+  --popover: #fffbef;
+  --popover-foreground: #23211c;
+  --primary: #2247c5;
+  --primary-foreground: #f8f3e6;
+  --secondary: #efe7d2;
+  --secondary-foreground: #23211c;
+  --muted: #efe7d2;
+  --muted-foreground: #6e6856;
+  --accent: #d81b74;
+  --accent-foreground: #fff3f9;
+  --destructive: #c92f1d;
+  --destructive-foreground: #fff3f0;
+  --border: #dfd5bb;
+  --input: #dfd5bb;
+  --ring: #d81b74;
+  --radius: 0.25rem;
+  --canvas-bg: #f3ecdb;
+  --art-1: #2247c5;
+  --art-2: #f23d8f;
+  --art-3: #ff6c2f;
+  --art-4: #00a95c;
+  --art-5: #23211c;
+}
+
+/* ultraviolet — deep violet, acid lime, neon haze (dark) */
+[data-theme="ultraviolet"] {
+  --background: #160f2b;
+  --foreground: #e9e3f8;
+  --card: #1e1538;
+  --card-foreground: #e9e3f8;
+  --popover: #1e1538;
+  --popover-foreground: #e9e3f8;
+  --primary: #e9e3f8;
+  --primary-foreground: #160f2b;
+  --secondary: #281c47;
+  --secondary-foreground: #e9e3f8;
+  --muted: #281c47;
+  --muted-foreground: #ab9fc9;
+  --accent: #c8f94a;
+  --accent-foreground: #1b2603;
+  --destructive: #ff6584;
+  --destructive-foreground: #2b0512;
+  --border: #352757;
+  --input: #352757;
+  --ring: #c8f94a;
+  --radius: 0.25rem;
+  --canvas-bg: #100a22;
+  --art-1: #c8f94a;
+  --art-2: #9d7bff;
+  --art-3: #ff5edb;
+  --art-4: #5ee6ff;
+  --art-5: #e9e3f8;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+@layer utilities {
+  /* Lab specimen label: mono small caps used for plate numbers and overlines */
+  .lab-label {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground;
+  }
+  /* Hairline rule used across the catalog layout */
+  .lab-rule {
+    @apply border-t border-border;
   }
 }
